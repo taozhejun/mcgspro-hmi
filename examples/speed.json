@@ -1,0 +1,42 @@
+{
+ "base": "blank",
+ "model": "TPC7072",
+ "out": "out/我的工程.MCP",
+ "windows": [
+  {
+   "window": {
+    "name": "首页"
+   },
+   "variables": [
+    {
+     "name": "速度",
+     "type": "浮点数"
+    }
+   ],
+   "objects": [
+    {
+     "type": "label",
+     "rect": [
+      20,
+      20,
+      200,
+      40
+     ],
+     "text": "速度",
+     "size": 20
+    },
+    {
+     "type": "display",
+     "rect": [
+      230,
+      20,
+      120,
+      40
+     ],
+     "var": "速度",
+     "size": 20
+    }
+   ]
+  }
+ ]
+}
