@@ -2,7 +2,7 @@
 
 在 Windows 上根据 JSON 工程描述或带标注的 HTML 原型生成 McgsPro 触摸屏工程（`.MCP`）。画面中的窗口、变量、按钮、数值显示和报警控件可在 McgsPro 组态环境中继续编辑。已有工程也可以按窗口导出，修改后生成新的工程文件。
 
-**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 R6.9 的 **Assets** 中选择 `mcgspro-hmi-R6.9-windows.zip`，完整解压后使用。
+**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在首个公开版本 v1.0.0 的 **Assets** 中选择 `mcgspro-hmi-v1.0.0-windows.zip`，完整解压后使用。
 
 ## 画面与工程功能
 
