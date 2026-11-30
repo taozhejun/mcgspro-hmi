@@ -6,7 +6,7 @@
 > - **[工程描述 JSON 速查手册](references/spec-format.md)**：全部常用控件字段（`label`、`roundrect`、`line`、`display`、`edit`、`button`、`mulbtn`、`slider`、`trend`、`bitmap`、`alarm_bar`/`alarm_table`）、时钟实现方案与最小可运行多窗口 JSON 示例。
 > - **[HTML 原型 `data-mcgs` 标注速查](references/proto-annotations.md)**：`data-mcgs` 标注规则、高频避坑清单与完整 HTML 标注片段示例。
 
-**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.1** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.1-windows.zip`，完整解压后使用。
+**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.2** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.2-windows.zip`，完整解压后使用。
 
 ## 画面与工程功能
 
@@ -24,8 +24,8 @@
 
 ## 安装与环境
 
-1. 准备 64 位 Windows 和 **CPython 3.14.x**。公开包内的运行模块按 Python 3.14 构建。用 `python --version` 核对当前终端的版本。
-2. 用 `python -m pip install Pillow` 安装图像依赖。工程读写还需要 Windows 的 32 位 PowerShell 与 Microsoft Jet 4.0。
+1. 准备 64 位 Windows 和 **CPython 3.14.x**。公开包内的运行模块按 Python 3.14 构建。`mcgs.cmd` 优先使用环境变量 `MCGS_PYTHON` 指定的解释器，否则依次探测 PATH 中的 python.exe 和 Windows 启动器 `py -3.14`。实际路径和版本写入标准错误，JSON 仍可单独重定向。
+2. 若缺少兼容版本，可运行 `winget install -e --id Python.Python.3.14`。自定义安装可用 PowerShell 指定路径，例如 `$env:MCGS_PYTHON = 'D:\Python 314\python.exe'`，再用 `& $env:MCGS_PYTHON -m pip install Pillow` 安装依赖。工程读写还需要 Windows 的 32 位 PowerShell 与 Microsoft Jet 4.0。
 3. 完整解压工具包，进入含有 `mcgs.cmd` 的目录，在 PowerShell 运行 `.\mcgs.cmd doctor`。自检会检查依赖、模板、组态环境，并在临时目录试生成工程。
 4. HTML 页面采集需要本机 Chrome 或 Edge。原厂检查、下载和模拟运行需要安装 McgsPro。工具开发验证版本为 **3.3.6.6354 SP1.3**。自定义安装路径可通过环境变量 `MCGSPRO_ROOT` 指定。
 
@@ -43,6 +43,7 @@
 | `export <工程.MCP> <输出目录> [窗口名 ...]` | 导出窗口描述与 `proj_edit.json`，省略窗口名时导出全部用户窗口。 |
 | `device inspect <工程.MCP> --csv <点表.csv>` | 查看设备配置与通道绑定，并保存点表。 |
 | `check official <工程.MCP> --json` | 通过本机 McgsPro 执行原厂组态检查，返回错误和警告。 |
+| `download <工程.MCP>` | 在管理员 PowerShell 中将已交付的工程副本下载到本机模拟器并启动。 |
 | `project <工程描述.json> --sim` | 生成工程，下载到本机模拟器并启动运行。请在具备管理员权限的终端执行。 |
 | `visual_gate <截图清单.json> <报告.json>` | 对照原型截图与运行截图，根据清单中的区域和阈值计算差异。 |
 
@@ -55,3 +56,10 @@
 修改已有工程时，保留导出目录里的 `_id` 和 `.orig.json` 文件，修改窗口描述后对 `proj_edit.json` 执行规格检查与构建。输入和输出应使用不同路径。输出文件已存在时，换一个 `out` 文件名即可保留两个版本，确认覆盖时可显式设置 `overwrite` 为 `true`。
 
 建议按“规格检查 → 生成 → 工程回读 → 原厂检查”的顺序核对结果。按钮按下反馈、报警滚动和数值刷新等运行表现，可在模拟器中逐项核对。现场通信还需在目标设备上验证。
+
+
+## 光储微电网示例
+
+运行 `py -3.14 examples/microgrid/generate.py ./work` 生成四页规格，再对 work/spec.json 执行规格检查和生成。总览中的设备框、连接线和文字均可在组态环境中单独编辑。图标和 Logo 可使用独立小位图。对规格和工程分别运行 `check spec` 和 `check audit` 并加 `--strict-images`，可将覆盖告警作为错误处理。
+
+现场验收分列规格、生成、审计、原厂检查和模拟器。规格渲染图片标记为“规格静态预览”。模拟器实测截图标记为“原厂模拟器”，记录工程、页面、操作前后值及对应记录。确认温度报警时核对同一条记录的报警事件与响应时间。

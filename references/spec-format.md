@@ -271,7 +271,7 @@
 | `type` / `rect` / `image` | 是 | `"bitmap"`、`[x, y, w, h]`、图片相对路径（PNG/JPG/BMP/GIF/WebP） |
 | `image_fit` | 否 | `"stretch"`（默认）/ `"contain"` / `"cover"` / `"keep"` |
 
-> 仅用于独立图标、Logo 或设备示意图，禁止整屏截图铺底。
+> 仅用于独立图标、Logo 或设备示意图，禁止整屏截图铺底。流程图中的设备边框、管线、文字和动态数值分别用原生对象绘制。将多设备合成一张 PNG 再叠数值会产生覆盖告警。参见 examples/microgrid/generate.py 中的 page_overview。
 
 ### 4.11 `alarm_bar` / `alarm_table`（原生报警条 / 报警浏览表）
 
