@@ -6,7 +6,7 @@
 > - **[工程描述 JSON 速查手册](references/spec-format.md)**：全部常用控件字段（`label`、`roundrect`、`line`、`display`、`edit`、`button`、`mulbtn`、`slider`、`trend`、`bitmap`、`alarm_bar`/`alarm_table`）、时钟实现方案与最小可运行多窗口 JSON 示例。
 > - **[HTML 原型 `data-mcgs` 标注速查](references/proto-annotations.md)**：`data-mcgs` 标注规则、高频避坑清单与完整 HTML 标注片段示例。
 
-**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.2** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.2-windows.zip`，完整解压后使用。
+**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.3** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.3-windows.zip`，完整解压后使用。
 
 ## 画面与工程功能
 
@@ -63,3 +63,5 @@
 运行 `py -3.14 examples/microgrid/generate.py ./work` 生成四页规格，再对 work/spec.json 执行规格检查和生成。总览中的设备框、连接线和文字均可在组态环境中单独编辑。图标和 Logo 可使用独立小位图。对规格和工程分别运行 `check spec` 和 `check audit` 并加 `--strict-images`，可将覆盖告警作为错误处理。
 
 现场验收分列规格、生成、审计、原厂检查和模拟器。规格渲染图片标记为“规格静态预览”。模拟器实测截图标记为“原厂模拟器”，记录工程、页面、操作前后值及对应记录。确认温度报警时核对同一条记录的报警事件与响应时间。
+
+智能空压机群控站示例包含可编辑生成器、四页导航及压力、群控和报警确认的原厂验收截图。[示例与复测步骤](examples/compressor/README.md)
