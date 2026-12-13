@@ -8,7 +8,7 @@
 > - **[工程描述 JSON 速查手册](references/spec-format.md)**：全部常用控件字段（`label`、`roundrect`、`line`、`display`、`edit`、`button`、`mulbtn`、`slider`、`trend`、`bitmap`、`alarm_bar`/`alarm_table`）、时钟实现方案与最小可运行多窗口 JSON 示例。
 > - **[HTML 原型 `data-mcgs` 标注速查](references/proto-annotations.md)**：`data-mcgs` 标注规则、高频避坑清单与完整 HTML 标注片段示例。
 
-**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.4** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.4-windows.zip`，完整解压后使用。
+**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.5** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.5-windows.zip`，完整解压后使用。
 
 ## 画面与工程功能
 
@@ -61,6 +61,8 @@
 
 ## 许可证
 
-本仓库及 v1.0.4 工具包中由 taozhejun 持有版权的代码采用 [MIT 许可证](LICENSE)。允许商用、修改和再分发。分发软件副本或实质性部分时，请保留版权声明和许可声明。第三方组件及原厂软件遵循各自的许可条款。
+本次仅更新许可、版本标识和文档，功能保持不变。解压后可在工具包根目录查看 MIT 许可全文（`LICENSE`）。
+
+本仓库及发布的工具包中由 taozhejun 持有版权的代码采用 [MIT 许可证](LICENSE)。允许商用、修改和再分发。分发软件副本或实质性部分时，请保留版权声明和许可声明。第三方组件及原厂软件遵循各自的许可条款。
 
 Windows 工具包中的核心 Python 模块以编译后的字节码分发，仓库未包含这些模块的完整源码。
