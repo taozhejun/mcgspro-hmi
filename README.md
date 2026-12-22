@@ -8,7 +8,7 @@
 > - **[工程描述 JSON 速查手册](references/spec-format.md)**：全部常用控件字段（`label`、`roundrect`、`line`、`display`、`edit`、`button`、`mulbtn`、`slider`、`trend`、`bitmap`、`alarm_bar`/`alarm_table`）、时钟实现方案与最小可运行多窗口 JSON 示例。
 > - **[HTML 原型 `data-mcgs` 标注速查](references/proto-annotations.md)**：`data-mcgs` 标注规则、高频避坑清单与完整 HTML 标注片段示例。
 
-**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.6** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.6-windows.zip`，完整解压后使用。
+**[前往 Releases 下载 Windows 工具包](https://github.com/taozhejun/mcgspro-hmi/releases)**。在 **v1.0.7** 的 **Assets** 中选择 `mcgspro-hmi-v1.0.7-windows.zip`，完整解压后使用。
 
 ## 画面与工程功能
 
@@ -29,7 +29,7 @@
 1. 准备 64 位 Windows 和 **CPython 3.14.x**。公开包内的运行模块按 Python 3.14 构建。`mcgs.cmd` 优先使用环境变量 `MCGS_PYTHON` 指定的解释器，否则依次探测 PATH 中的 python.exe 和 Windows 启动器 `py -3.14`。实际路径和版本写入标准错误，JSON 仍可单独重定向。
 2. 若缺少兼容版本，可运行 `winget install -e --id Python.Python.3.14`。自定义安装可用 PowerShell 指定路径，例如 `$env:MCGS_PYTHON = 'D:\Python 314\python.exe'`，再用 `& $env:MCGS_PYTHON -m pip install Pillow` 安装依赖。工程读写还需要 Windows 的 32 位 PowerShell 与 Microsoft Jet 4.0。
 3. 完整解压工具包，进入含有 `mcgs.cmd` 的目录，在 PowerShell 运行 `.\mcgs.cmd doctor`。自检会检查依赖、模板、组态环境，并在临时目录试生成工程。
-4. HTML 页面采集需要本机 Chrome 或 Edge。原厂检查、下载和模拟运行需要安装 McgsPro。工具开发验证版本为 **3.3.6.6354 SP1.3**。自定义安装路径可通过环境变量 `MCGSPRO_ROOT` 指定。
+4. HTML 页面采集需要本机 Chrome 或 Edge。原厂检查、下载和模拟运行需要安装 McgsPro。已验证版本为 **3.3.6.6354 SP1.3** 与 **3.3.6.12192 SP2**。自定义安装路径可通过环境变量 `MCGSPRO_ROOT` 指定。
 
 ## 命令参考
 
